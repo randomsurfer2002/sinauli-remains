@@ -51,7 +51,7 @@
     "didyouknow": "Even after much of the original wood had disappeared, the surrounding soil and surviving copper elements retained evidence of the vehicle's shape.",
     "modelLabel": "Digital representation of the surviving remains.",
     "journey": "Discover how such fragile archaeological remains were recovered.",
-    "model": "models/sinauli.glb",
+    "model": "sinauli.glb",
     "scale": "1 1 1",
     "marker": "marker.patt"
   }
