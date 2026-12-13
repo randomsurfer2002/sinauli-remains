@@ -1,10 +1,57 @@
 {
   "sinauli": {
-    "name": "Sinauli Remains",
-    "age": "EDIT: e.g. approx. 4,000 years old",
-    "found": "EDIT: place where it was found",
-    "kept": "EDIT: museum / room where it is kept",
-    "model": "sinauli.glb",
+    "name": "Sinauli Royal Chariot",
+    "category": "Fragile Finds on Land",
+    "subtitle": "Traces of a 4,000-year-old vehicle",
+    "age": "Circa 2000 BCE (approximately 4,000 years old)",
+    "found": "Sinauli, Baghpat, Uttar Pradesh",
+    "kept": "Archaeological Survey of India",
+    "facts": [
+      [
+        "Discovered",
+        "2018"
+      ],
+      [
+        "Material",
+        "Wood and copper fittings"
+      ],
+      [
+        "Context",
+        "Burial site"
+      ]
+    ],
+    "about": "Discovered during the 2018 excavations at Sinauli, this two-wheeled vehicle was found within an ancient burial complex. Although much of its wooden structure had deteriorated, surviving copper fittings and their arrangement preserved evidence of its original form, revealing remarkable woodworking and metalworking traditions.",
+    "features": [
+      [
+        "Solid wheels",
+        "Reveal aspects of the vehicle's construction"
+      ],
+      [
+        "Copper triangles",
+        "Preserve the circular arrangement of the wheels"
+      ],
+      [
+        "Platform",
+        "The central structural body"
+      ],
+      [
+        "Shaft",
+        "Connects the vehicle body towards the front assembly"
+      ],
+      [
+        "Yoke",
+        "Associated with the vehicle's traction arrangement"
+      ],
+      [
+        "Copper fittings",
+        "Provide evidence of ancient metalworking"
+      ]
+    ],
+    "significance": "The discovery offers valuable insights into early vehicle construction, craftsmanship and elaborate burial traditions in the Indian subcontinent.",
+    "didyouknow": "Even after much of the original wood had disappeared, the surrounding soil and surviving copper elements retained evidence of the vehicle's shape.",
+    "modelLabel": "Digital representation of the surviving remains.",
+    "journey": "Discover how such fragile archaeological remains were recovered.",
+    "model": "models/sinauli.glb",
     "scale": "1 1 1",
     "marker": "marker.patt"
   }
