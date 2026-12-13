@@ -97,6 +97,36 @@
              line-height: 1.35; border-bottom: 1px solid var(--brass); }
     #inapp button { margin-top: 8px; padding: 7px 14px; font-size: .95rem; display: inline-flex; }
 
+    .chip { display: inline-block; margin-bottom: 10px; padding: 2px 12px; border: 1px solid var(--wax);
+            border-radius: 999px; font: italic 400 .98rem var(--display); color: var(--wax); }
+    .sub { margin: 8px 44px 0 0; font: italic 400 1.2rem/1.3 var(--display); color: var(--sepia); }
+    #more > .facts { margin-top: 20px; }
+    .sec { margin-top: 28px; }
+    .sec h2 { display: flex; align-items: center; gap: 12px; margin: 0 0 10px;
+              font: 400 1.5rem/1.15 var(--display); color: var(--umber-700); }
+    .sec h2::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--brass), transparent); }
+    .sec p { margin: 0; font: 400 1.16rem/1.55 var(--text); }
+    .glance { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; margin: 22px 0 0; padding: 14px 16px;
+              border: 1px solid rgba(169,128,63,.6); border-radius: 12px; background: rgba(169,128,63,.08); }
+    .glance dt { font: italic 400 .98rem var(--display); color: var(--sepia); }
+    .glance dd { margin: 1px 0 0; font: 600 1.12rem/1.25 var(--text); }
+    details.sec > summary { list-style: none; cursor: pointer; }
+    details.sec > summary::-webkit-details-marker { display: none; }
+    details.sec > summary h2 { margin-bottom: 0; }
+    details.sec > summary h2::before { content: "+"; display: grid; place-items: center; width: 26px; height: 26px;
+      border: 1px solid var(--brass); border-radius: 50%; font: 600 1.1rem var(--text); color: var(--leather); flex: none; }
+    details.sec[open] > summary h2::before { content: "\2212"; }
+    details.sec[open] > summary h2 { margin-bottom: 10px; }
+    .feat { list-style: none; margin: 0; padding: 0; }
+    .feat li { padding: 10px 0; border-bottom: 1px dotted rgba(107,83,56,.6); }
+    .feat li:last-child { border-bottom: 0; }
+    .feat b { display: block; font: 700 1.14rem/1.25 var(--text); color: var(--umber-700); }
+    .feat span { display: block; margin-top: 1px; font: 400 1.06rem/1.35 var(--text); color: var(--sepia); }
+    .know { margin-top: 28px; padding: 14px 16px; border-left: 4px solid var(--wax); border-radius: 0 12px 12px 0;
+            background: rgba(140,59,43,.07); }
+    .know h2 { margin: 0 0 4px; font: italic 400 1.3rem var(--display); color: var(--wax); }
+    .know p { margin: 0; font: 400 1.14rem/1.5 var(--text); }
+    .modelnote { margin: 22px 2px 0; font: italic 400 1rem/1.35 var(--display); color: var(--sepia); }
     .story { display: flex; align-items: center; gap: 14px; margin-top: 22px; padding: 14px 16px;
              text-decoration: none; color: var(--ink); background: rgba(169,128,63,.12);
              border: 1px dashed var(--leather); border-radius: 12px; }
@@ -154,11 +184,13 @@
           <p class="note" id="iosNote">Fastest on iPhone: no floor scanning, it appears right on the paper.</p>
         </div>
 
+        <div id="more"></div>
+
         <a class="story" href="https://discovery-to-display-sm26.nift-4043.chatgpt.site/" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></svg>
           <div>
-            <b>From dig to display</b>
-            <em>Play the game: how artifacts are excavated and reach the museum</em>
+            <b>Explore its journey</b>
+            <em id="journey">Play the game: how artifacts are excavated and reach the museum</em>
           </div>
         </a>
       </div>
@@ -217,12 +249,33 @@
       if (e.detail && e.detail.source === "user-interaction") $("hint").classList.add("gone");
     });
 
+    function section(title, body) { return `<section class="sec"><h2>${title}</h2>${body}</section>`; }
+    function head(it) {
+      return `${it.category ? `<span class="chip">${it.category}</span>` : ""}
+        <h1>${it.name}</h1>${it.subtitle ? `<p class="sub">${it.subtitle}</p>` : ""}${ORN}`;
+    }
+    function more(it) {
+      let o = facts(it);
+      if (it.facts && it.facts.length)
+        o += `<dl class="glance">${it.facts.map(f => `<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join("")}</dl>`;
+      if (it.about) o += section("About the artefact", `<p>${it.about}</p>`);
+      if (it.features && it.features.length)
+        o += `<details class="sec"><summary><h2>Explore the details</h2></summary><ul class="feat">${
+          it.features.map(f => `<li><b>${f[0]}</b><span>${f[1]}</span></li>`).join("")}</ul></details>`;
+      if (it.significance) o += section("What makes it significant?", `<p>${it.significance}</p>`);
+      if (it.didyouknow) o += `<section class="know"><h2>Did you know?</h2><p>${it.didyouknow}</p></section>`;
+      if (it.modelLabel) o += `<p class="modelnote"><b>About this model:</b> ${it.modelLabel}</p>`;
+      return o;
+    }
+
     fetch("data.json").then(r => r.json()).then(data => {
       item = data[id];
       if (!item) { $("info").textContent = "Item not found."; return; }
       document.title = item.name;
       $("mv").src = item.model;
-      $("info").innerHTML = `<h1>${item.name}</h1>${ORN}${facts(item)}`;
+      $("info").innerHTML = head(item);
+      $("more").innerHTML = more(item);
+      if (item.journey) $("journey").textContent = item.journey;
       $("markerInfo").innerHTML = `<h2>${item.name}</h2>${facts(item)}`;
     }).catch(() => { $("info").textContent = "Could not load details. Please reload."; });
 
